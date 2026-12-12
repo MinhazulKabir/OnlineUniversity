@@ -29,5 +29,9 @@ if NEEDS_PROJECT_VENV or (NEEDS_FRAMEWORK_PATH and sys.prefix != sys.base_prefix
 
 if __name__ == "__main__":
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "university.settings")
+    # DEBUG stays disabled in every environment, so let Django's local
+    # development server serve static files when the usual command is used.
+    if len(sys.argv) > 1 and sys.argv[1] == "runserver" and "--insecure" not in sys.argv:
+        sys.argv.append("--insecure")
     from django.core.management import execute_from_command_line
     execute_from_command_line(sys.argv)
