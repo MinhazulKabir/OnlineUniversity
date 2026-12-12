@@ -1,0 +1,21 @@
+#user-tools #logout-form {
+  display: inline;
+  margin: 0 0 0 8px;
+}
+
+#user-tools #logout-form button {
+  padding: 6px 11px;
+  border: 1px solid #8d1c25;
+  border-radius: 7px;
+  background: #8d1c25;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#user-tools #logout-form button:hover,
+#user-tools #logout-form button:focus-visible {
+  border-color: #72151c;
+  background: #72151c;
+}

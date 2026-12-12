@@ -1,0 +1,19 @@
+{% extends 'learning/backend_base.html' %}
+{% load static %}
+{% block title %}Create a class test · {{ course.course_code }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'staff_dashboard' department.slug %}">Teaching workspace</a><span>/</span><a href="{% url 'course_detail' department.slug course.id %}">{{ course.course_code }}</a><span>/</span><span>Class test</span></div>
+<section class="form-panel wide-panel backend-form-panel"><div class="eyebrow">CREATE A TEST WHEN YOU NEED ONE</div><h1>Create a class test</h1>
+  <p class="form-intro">Test numbers are sequential and separate from lecture numbers. Add as many multiple-choice, short-answer, long-answer, or optional file-upload questions as needed.</p>
+  <form method="post" class="stack-form" id="test-form">{% csrf_token %}
+    <div class="form-grid">{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>
+    <section class="question-builder"><div class="question-builder-heading"><div><h2>Test questions</h2><p>Choose a question type to show its matching answer fields.</p></div><button class="button button-outline button-small" type="button" id="add-test-question">＋ Add question</button></div>
+      {{ question_formset.management_form }}{% if question_formset.non_form_errors %}<div class="error-text">{{ question_formset.non_form_errors }}</div>{% endif %}
+      <div id="test-question-list">{% for question_form in question_formset %}<fieldset class="question-card"><legend>Question <span class="test-question-number">{{ forloop.counter }}</span></legend>{% include 'learning/partials/test_question_fields.html' with question_form=question_form %}<span class="delete-field">{{ question_form.DELETE }}</span><button class="remove-question" type="button">Remove question</button></fieldset>{% endfor %}</div>
+      <template id="test-question-template"><fieldset class="question-card"><legend>Question <span class="test-question-number"></span></legend>{% include 'learning/partials/test_question_fields.html' with question_form=question_formset.empty_form %}<span class="delete-field">{{ question_formset.empty_form.DELETE }}</span><button class="remove-question" type="button">Remove question</button></fieldset></template>
+    </section>
+    <div class="form-actions"><button class="button" type="submit">Publish class test <span>→</span></button><a class="back-link" href="{% url 'course_detail' department.slug course.id %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/test-builder.js' %}"></script>{% endblock %}

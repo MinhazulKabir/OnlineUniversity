@@ -1,0 +1,16 @@
+{% extends 'learning/backend_base.html' %}
+{% block title %}Manage site pages · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'admin_panel' %}">Admin dashboard</a><span>/</span><span>Site pages</span></div>
+<section class="page-heading"><div class="eyebrow">WEBSITE CONTENT</div><h1>Manage site pages</h1><p>Edit the public About Us and Contact Us pages. Rich text is supported.</p></section>
+<div class="site-page-admin-grid">
+  {% for page in pages %}
+    <article class="site-page-admin-card">
+      <span class="action-icon">{% if page.slug == 'contact' %}✉{% else %}▧{% endif %}</span>
+      <div><div class="eyebrow">{{ page.get_slug_display }}</div><h2>{{ page.title }}</h2><p>Last updated {{ page.updated_at|date:'M j, Y · g:i A' }}</p></div>
+      <div class="site-page-card-actions"><a class="button button-small" href="{% url 'site_page_edit' page.slug %}">Edit content</a><a class="button button-small button-outline" href="{% if page.slug == 'contact' %}{% url 'contact_us' %}{% else %}{% url 'about_us' %}{% endif %}">View page ↗</a></div>
+    </article>
+  {% empty %}<div class="empty-state">No website pages are configured.</div>{% endfor %}
+</div>
+<section class="site-inbox-shortcut"><div><div class="eyebrow">CONTACT INBOX</div><h2>Messages from visitors</h2><p>{{ unread_count }} unread message{{ unread_count|pluralize }} waiting for review.</p></div><a class="button button-outline" href="{% url 'contact_message_inbox' %}">Open inbox →</a></section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'learning/base.html' %}
+{% block title %}Mikhail Online University · Learn from anywhere{% endblock %}
+{% block content %}
+{% if student_waiting %}<section class="student-waiting"><div class="eyebrow">STUDENT ACCOUNT</div><h1>Your department is being assigned</h1><p>A university staff member will assign your department. Your courses will appear here as soon as the assignment is complete.</p></section>
+{% else %}
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> ONLINE LEARNING · OPEN TO ALL</div>
+    <h1>Make room<br>for <span>curiosity.</span></h1>
+    <p>Explore a faculty, find your department, and learn through clear courses built for steady progress.</p>
+    <a class="button" href="#faculties">Explore faculties <span aria-hidden="true">↗</span></a>
+    <div class="hero-note"><span class="avatar-stack"><i>01</i><i>02</i><i>03</i></span><span>Structured learning, at your own pace</span></div>
+  </div>
+  <div class="hero-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glow"></div>
+    <div class="book-card"><div class="book-top"><span class="mini-logo">MOU</span><span class="card-label">YOUR NEXT CHAPTER</span></div><div class="book-line"></div><div class="book-title">Learn with<br>purpose.<br><b>Grow every day.</b></div><div class="book-foot"><span>Learn at your pace</span><span class="arrow-circle">↗</span></div></div>
+    <div class="floating-note"><span class="note-icon">✦</span><span><b>One course at a time</b><small>Build knowledge step by step</small></span></div><div class="art-dot dot-a"></div><div class="art-dot dot-b"></div>
+  </div>
+</section>
+<section class="stats-row"><div><strong>{{ faculties|length|stringformat:"02d" }}</strong><span>faculties</span></div><i></i><div><strong>∞</strong><span>ways to learn</span></div><i></i><div><strong>24/7</strong><span>study on your time</span></div></section>
+<section class="section-block" id="faculties"><div class="section-heading"><div><div class="eyebrow">FIND YOUR FIELD</div><h2>Start with a faculty</h2></div><span class="section-aside">Choose a faculty first,<br>then explore its departments.</span></div>
+  <div class="faculty-grid">{% for faculty in faculties %}<a class="faculty-card" href="{% url 'faculty_departments' faculty.slug %}"><span class="faculty-icon icon-{{ forloop.counter }}">{% if forloop.counter == 1 %}◌{% elif forloop.counter == 2 %}✳{% elif forloop.counter == 3 %}↗{% else %}⌘{% endif %}</span><span class="faculty-name">{{ faculty.name }}</span><span class="faculty-meta">{{ faculty.department_count }} departments <span>↗</span></span><small class="faculty-head">Faculty Head: {{ faculty.dean_name }}</small></a>{% empty %}<div class="empty-state">No faculties have been added yet.</div>{% endfor %}</div>
+</section>
+<section class="steps-strip"><div><span class="step-number">01</span><b>Choose a faculty</b><small>Start with your interests</small></div><span class="step-arrow">→</span><div><span class="step-number">02</span><b>Browse departments</b><small>Find your subject area</small></div><span class="step-arrow">→</span><div><span class="step-number">03</span><b>Begin a course</b><small>Learn at your own pace</small></div></section>
+{% endif %}
+<section class="home-page-links" aria-label="More about the university">
+  <a href="{% url 'about_us' %}"><span class="eyebrow">ABOUT THE UNIVERSITY</span><b>Learn about Mikhail Online University</b><span>Discover how the learning platform is organized. ↗</span></a>
+  <a href="{% url 'contact_us' %}"><span class="eyebrow">NEED HELP?</span><b>Send us a message</b><span>Questions about an account, department, or course? →</span></a>
+</section>
+{% endblock %}

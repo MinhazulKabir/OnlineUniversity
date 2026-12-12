@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.runtime-bootstrap/
+db.sqlite3
+university.sqlite3
+department_databases/
+media/
+logs/
+private_uploads/
+.env
+.django_secret_key
+
+.DS_Store

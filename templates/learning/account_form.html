@@ -1,0 +1,9 @@
+{% extends 'learning/backend_base.html' %}{% load static %}
+{% block title %}Create account · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'management_home' %}">Management</a><span>/</span><a href="{% url 'account_management' %}">Accounts</a><span>/</span><span>New account</span></div>
+<section class="form-panel account-create-panel"><div class="eyebrow">ACCOUNT ACCESS</div><h1>Create an account</h1><p class="form-intro">Available account roles depend on your permissions.</p>
+  <form method="post" class="stack-form" id="account-form">{% csrf_token %}{% for field in form %}<div class="form-field field-{{ field.name }}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="field-hint">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>{% endfor %}{% for error in form.non_field_errors %}<small class="error-text">{{ error }}</small>{% endfor %}<button class="button" type="submit">Create account →</button></form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/account-form.js' %}"></script>{% endblock %}

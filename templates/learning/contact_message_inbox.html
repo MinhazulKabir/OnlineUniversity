@@ -1,0 +1,15 @@
+{% extends 'learning/backend_base.html' %}
+{% block title %}Contact messages · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'admin_panel' %}">Admin dashboard</a><span>/</span><a href="{% url 'site_page_management' %}">Website</a><span>/</span><span>Contact messages</span></div>
+<section class="page-heading"><div class="eyebrow">VISITOR INBOX</div><h1>Contact messages</h1><p>{{ unread_count }} unread message{{ unread_count|pluralize }} · Showing the latest 100 submissions.</p></section>
+<div class="contact-inbox-list">
+  {% for contact_message in contact_messages %}
+    <article class="contact-inbox-card {% if not contact_message.is_read %}is-unread{% endif %}">
+      <div class="contact-inbox-head"><div><span class="contact-read-state">{% if contact_message.is_read %}Read{% else %}Unread{% endif %}</span><h2>{{ contact_message.first_name }} {{ contact_message.last_name }}</h2><a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></div><time datetime="{{ contact_message.submitted_at|date:'c' }}">{{ contact_message.submitted_at|date:'M j, Y · g:i A' }}</time></div>
+      <p class="contact-inbox-message">{{ contact_message.message|linebreaksbr }}</p>
+      <form method="post" action="{% url 'contact_message_mark_read' contact_message.id %}">{% csrf_token %}<button class="button button-small button-outline" type="submit">Mark as {% if contact_message.is_read %}unread{% else %}read{% endif %}</button></form>
+    </article>
+  {% empty %}<div class="empty-state">No messages have been submitted.</div>{% endfor %}
+</div>
+{% endblock %}

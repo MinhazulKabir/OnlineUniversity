@@ -1,0 +1,25 @@
+{% extends 'learning/backend_base.html' %}
+{% load static %}
+{% block title %}New lecture · {{ course.course_code }}{% endblock %}
+{% block head %}<link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'staff_dashboard' department.slug %}">Teaching dashboard</a><span>/</span><a href="{% url 'course_detail' department.slug course.id %}">{{ course.course_code }}</a><span>/</span><span>New lecture</span></div>
+<section class="form-panel wide-panel"><div class="eyebrow">REQUIRED END-OF-LECTURE QUESTIONS</div><h1>Create a lecture</h1>
+  <p class="form-intro">Add lecture content and as many multiple-choice or short-answer questions as needed. Students must answer every question correctly to complete the lecture.</p>
+  <form method="post" class="stack-form" id="lesson-form">{% csrf_token %}
+    <div class="form-grid">{% for field in form %}{% if field.name != 'content_html' %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="field-hint">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>{% endif %}{% endfor %}</div>
+    <div class="form-field"><label for="id_content_html">Lecture content</label><div id="editor" class="rich-editor"></div>{{ form.content_html }}<small class="field-hint">Use the editor toolbar for headings, lists, links, and emphasis.</small>{% for error in form.content_html.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>
+    <section class="question-builder"><div class="question-builder-heading"><div><h2>End questions</h2><p>Choose a question type to see its matching answer fields.</p></div><button class="button button-outline button-small" type="button" id="add-question">＋ Add question</button></div>
+      {{ question_formset.management_form }}
+      {% if question_formset.non_form_errors %}<div class="error-text">{{ question_formset.non_form_errors }}</div>{% endif %}
+      <div id="question-list">{% for question_form in question_formset %}<fieldset class="question-card"><legend>Question <span class="question-number">{{ forloop.counter }}</span></legend>{% include 'learning/partials/lesson_question_fields.html' with question_form=question_form %}<span class="delete-field">{{ question_form.DELETE }}</span><button class="remove-question" type="button">Remove question</button></fieldset>{% endfor %}</div>
+      <template id="question-template"><fieldset class="question-card"><legend>Question <span class="question-number"></span></legend>{% include 'learning/partials/lesson_question_fields.html' with question_form=question_formset.empty_form %}<span class="delete-field">{{ question_formset.empty_form.DELETE }}</span><button class="remove-question" type="button">Remove question</button></fieldset></template>
+    </section>
+    <div class="form-actions"><button class="button" type="submit">Publish lecture <span>→</span></button><a class="back-link" href="{% url 'course_detail' department.slug course.id %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<script src="{% static 'js/lesson-editor.js' %}"></script>
+{% endblock %}

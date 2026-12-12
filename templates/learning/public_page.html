@@ -1,0 +1,39 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ page.title }} · Mikhail Online University{% endblock %}
+{% block content %}
+<section class="public-content-page {% if page.slug == 'contact' %}contact-page{% endif %}">
+  <div class="public-page-copy">
+    <div class="public-page-heading">
+      <div class="eyebrow">{% if page.slug == 'contact' %}GET IN TOUCH{% else %}ABOUT THE UNIVERSITY{% endif %}</div>
+      <h1>{{ page.title }}</h1>
+      <div class="rich-content">{{ page.safe_content|safe }}</div>
+    </div>
+    {% if page.slug == 'contact' %}
+      <aside class="contact-guidance">
+        <span class="contact-guidance-icon" aria-hidden="true">✦</span>
+        <h2>We’re here to help.</h2>
+        <p>Questions about getting started, choosing a department, or finding your way around? Send our university team a message.</p>
+        <div class="contact-guidance-note"><span aria-hidden="true">↗</span><span><b>A clear next step</b><small>Tell us what you need and we’ll point you in the right direction.</small></span></div>
+        <a class="contact-guidance-link" href="{% url 'home' %}#faculties">Explore faculties <span aria-hidden="true">→</span></a>
+      </aside>
+    {% endif %}
+  </div>
+  {% if page.slug == 'contact' %}
+    <form method="post" class="contact-message-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="contact-form-heading"><span class="eyebrow">CONTACT FORM</span><h2>Send us a message</h2><p>Fields marked <span aria-hidden="true">*</span> are required.</p></div>
+      <fieldset class="contact-name-fieldset">
+        <legend>Name <span aria-hidden="true">*</span></legend>
+        <div class="contact-name-inputs">
+          <div class="contact-name-control"><label class="visually-hidden" for="{{ form.first_name.id_for_label }}">First name</label>{{ form.first_name }}{% for error in form.first_name.errors %}<small class="error-text">{{ error }}</small>{% endfor %}<small class="contact-name-hint">First</small></div>
+          <div class="contact-name-control"><label class="visually-hidden" for="{{ form.last_name.id_for_label }}">Last name</label>{{ form.last_name }}{% for error in form.last_name.errors %}<small class="error-text">{{ error }}</small>{% endfor %}<small class="contact-name-hint">Last</small></div>
+        </div>
+      </fieldset>
+      <div class="form-field"><label for="{{ form.email.id_for_label }}">Email <span aria-hidden="true">*</span></label>{{ form.email }}{% for error in form.email.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>
+      <div class="form-field"><label for="{{ form.message.id_for_label }}">Type your message here <span aria-hidden="true">*</span></label>{{ form.message }}{% for error in form.message.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>
+      <button class="button contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

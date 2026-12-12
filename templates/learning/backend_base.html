@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>{% block title %}Management · Mikhail Online University{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="backend-body">
+  <div class="wp-layout backend-layout">
+    <aside class="wp-sidebar">
+      <a class="backend-brand" href="{% url 'management_home' %}"><span class="brand-mark">MOU</span><span><b>Mikhail Online University</b><small>Management portal</small></span></a>
+      <div class="wp-profile"><span class="wp-avatar">{{ user.first_name|default:user.username|slice:':1'|upper }}</span><div><b>{{ user.get_full_name|default:user.username }}</b><small>{{ user.get_role_display }}</small></div></div>
+      <nav class="wp-nav">
+        <a href="{% url 'management_home' %}">▦ <span>Dashboard</span></a>
+        <a href="{% url 'account_management' %}">♙ <span>Manage accounts</span></a>
+        <a href="{% url 'account_create' %}">＋ <span>Create account</span></a>
+        {% if user.is_superuser or user.role == 'admin' %}<div class="wp-nav-label">ACADEMIC CATALOGUE</div><a href="{% url 'faculty_management' %}">▤ <span>Faculties</span></a><a href="{% url 'department_management' %}">⌂ <span>Departments</span></a><a href="{% url 'course_management' %}">▣ <span>Courses</span></a><div class="wp-nav-label">WEBSITE</div><a href="{% url 'site_page_management' %}">▧ <span>Site pages</span></a><a href="{% url 'contact_message_inbox' %}">✉ <span>Contact messages</span></a>{% endif %}
+        {% if user.role != 'admin' and not user.is_superuser %}{% if departments %}<div class="wp-nav-label">YOUR DEPARTMENTS</div>{% for item in departments %}<a href="{% url 'staff_dashboard' item.slug %}">↗ <span>{{ item.name }}</span></a>{% endfor %}{% elif department %}<div class="wp-nav-label">YOUR DEPARTMENT</div><a href="{% url 'staff_dashboard' department.slug %}">↗ <span>{{ department.name }}</span></a>{% endif %}{% endif %}
+      </nav>
+      <a class="wp-view-site" href="{% url 'home' %}"><span aria-hidden="true">↗</span> View public website</a>
+    </aside>
+    <main class="wp-main backend-main">
+      <div class="backend-topbar"><div class="backend-topbar-context"><span><span class="backend-status"></span> Management workspace</span><a class="backend-action backend-view-action" href="{% url 'home' %}"><span aria-hidden="true">↗</span> View site</a></div><div class="backend-top-actions"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="backend-action backend-logout-action logout-action" type="submit"><span aria-hidden="true">⇥</span> Log out</button></form></div></div>
+      {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+      <footer class="backend-footer">Mikhail Online University · Secure staff workspace</footer>
+    </main>
+  </div>
+  <script src="{% static 'js/site-interactions.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

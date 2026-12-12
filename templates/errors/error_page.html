@@ -1,0 +1,12 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ status_code }} · {{ title }} · Mikhail Online University{% endblock %}
+{% block content %}
+<section class="public-error-page" aria-labelledby="error-title">
+  <div class="public-error-card">
+    <span class="error-code">{{ status_code }}</span>
+    <h1 id="error-title">{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a class="button" href="{% url 'home' %}">Return to home <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

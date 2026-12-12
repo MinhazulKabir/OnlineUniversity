@@ -1,0 +1,9 @@
+{% extends 'learning/backend_base.html' %}{% load static %}
+{% block title %}Edit account · {{ account.username }}{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'management_home' %}">Management</a><span>/</span><a href="{% url 'account_management' %}">Accounts</a><span>/</span><span>Edit account</span></div>
+<section class="form-panel account-edit-panel"><div class="eyebrow">{{ account.get_role_display }}</div><h1>Edit account</h1><p class="form-intro">Update this profile, including its role and department or teaching assignment.</p>
+  <form method="post" class="stack-form">{% csrf_token %}{% for field in form %}<div class="form-field field-{{ field.name }}"{% if account.role == 'admin' and field.name == 'department' or account.role == 'admin' and field.name == 'faculty' or account.role == 'admin' and field.name == 'teacher_course' %} hidden{% endif %}><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="field-hint">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error-text">{{ error }}</small>{% endfor %}</div>{% endfor %}{% for error in form.non_field_errors %}<small class="error-text">{{ error }}</small>{% endfor %}<div class="form-actions"><button class="button" type="submit">Save changes</button><a class="back-link" href="{% url 'account_management' %}">Cancel</a></div></form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/account-form.js' %}"></script>{% endblock %}

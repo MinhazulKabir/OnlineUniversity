@@ -1,0 +1,20 @@
+{% extends 'learning/backend_base.html' %}
+{% block title %}Manage accounts · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'management_home' %}">Management</a><span>/</span><span>Accounts</span></div>
+<section class="page-heading heading-inline"><div><div class="eyebrow">USER ACCESS</div><h1>Manage accounts</h1><p>Edit staff profiles, manage students, and assign students to departments.</p></div><a class="button" href="{% url 'account_create' %}">＋ Create account</a></section>
+
+<section class="account-section"><div class="account-section-heading"><div><div class="eyebrow">STAFF ACCOUNTS</div><h2>Administrators and teaching staff</h2></div></div>
+  <div class="role-card-grid">{% for group in role_groups %}<section class="role-group-card"><header><div><span class="role-mark role-{{ group.role }}">{{ group.label|slice:':1' }}</span><h3>{{ group.heading }}</h3></div><span class="role-count">{{ group.count }}</span></header>
+    <div class="managed-account-list">{% for account in group.accounts %}<article class="managed-account-card"><div class="managed-account-main"><span class="account-avatar">{{ account.first_name|default:account.username|slice:':1'|upper }}</span><div class="managed-account-name"><b>{{ account.get_full_name|default:account.username }}</b><small>@{{ account.username }}</small><small>{{ account.email|default:'No email address' }}</small>{% if account.role != 'admin' %}<small class="account-scope-label">{% if account.assigned_department %}{{ account.assigned_department.name }}{% elif account.assigned_faculty %}{{ account.assigned_faculty.name }} faculty{% else %}No department assigned{% endif %}</small>{% endif %}</div></div>
+      {% if account.can_edit_account or account.can_delete_account %}<div class="account-card-actions">{% if account.can_edit_account %}<a class="button button-small button-outline" href="{% url 'account_edit' account.id %}">Edit</a>{% endif %}{% if account.can_delete_account %}<form method="post" action="{% url 'account_delete' account.id %}" data-confirm="Delete this account and its linked course records?">{% csrf_token %}<button class="button button-small button-danger" type="submit">Delete</button></form>{% endif %}</div>{% endif %}
+    </article>{% empty %}<div class="role-empty">No {{ group.heading|lower }} in this scope.</div>{% endfor %}<a class="see-more-link" href="{% url 'account_role_list' group.role_slug %}">See more →</a></div>
+  </section>{% endfor %}</div>
+</section>
+
+<section class="account-section"><div class="account-section-heading"><div><div class="eyebrow">DEPARTMENT ROSTERS</div><h2>Students by department</h2></div></div>
+  <div class="department-account-grid">{% for department in department_cards %}<a class="department-account-card department-roster-link" href="{% url 'department_students' department.id %}"><header><div><span class="action-icon">⌂</span><div><h3>{{ department.name }}</h3><small>{{ department.faculty.name }}</small></div></div><span class="role-count">{{ department.student_count }}</span></header><span class="card-open">View students →</span></a>{% empty %}<div class="empty-state">No departments are available in your management scope.</div>{% endfor %}</div>
+</section>
+
+{% if unassigned_count %}<section class="account-section"><div class="account-section-heading"><div><div class="eyebrow">NEEDS ASSIGNMENT</div><h2>Students without a department</h2></div><span class="role-count">{{ unassigned_count }}</span></div><a class="button button-outline" href="{% url 'unassigned_student_list' %}">View unassigned students →</a></section>{% endif %}
+{% endblock %}

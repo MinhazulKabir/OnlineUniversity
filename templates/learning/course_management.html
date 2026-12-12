@@ -1,0 +1,7 @@
+{% extends 'learning/backend_base.html' %}
+{% block title %}Manage courses · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'admin_panel' %}">Admin dashboard</a><span>/</span><span>Courses</span></div>
+<section class="page-heading"><div class="eyebrow">ACADEMIC CATALOGUE</div><h1>Manage courses</h1><p>Choose a department to create courses in its own database.</p></section>
+<div class="admin-catalog-grid course-department-grid">{% for department in departments %}<article class="admin-catalog-card department-admin-card"><div class="admin-catalog-card-head"><span class="action-icon">▣</span><span class="catalog-count-pill">{{ department.course_count }} courses</span></div><h3><a href="{% url 'department_home' department.slug %}">{{ department.name }}</a></h3><small>{{ department.faculty.name }}</small><div class="catalog-card-actions"><a class="button button-small" href="{% url 'course_create' department.slug %}">＋ Create course</a><a class="catalog-open-link" href="{% url 'department_home' department.slug %}">View courses ↗</a></div></article>{% empty %}<div class="empty-state">Create a faculty and department first.</div>{% endfor %}</div>
+{% endblock %}

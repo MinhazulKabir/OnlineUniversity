@@ -1,0 +1,12 @@
+{% extends 'learning/base.html' %}
+{% block title %}{{ faculty.name }} · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'home' %}">Faculties</a><span>/</span><span>{{ faculty.name }}</span></div>
+<section class="page-heading"><div class="eyebrow">FACULTY</div><h1>{{ faculty.name }}</h1><p>Explore bachelor's and master's departments.</p>{% if faculty.safe_summary %}<div class="catalog-description">{{ faculty.safe_summary|safe }}</div>{% endif %}</section>
+<section class="department-level"><div class="level-heading"><div><div class="eyebrow">UNDERGRADUATE PROGRAMS</div><h2>Bachelor's</h2></div><span>{{ bachelor_departments|length }} departments</span></div>
+  <div class="department-card-grid">{% for department in bachelor_departments %}<a class="department-card" href="{% url 'department_home' department.slug %}"><span class="department-card-icon">{{ forloop.counter|stringformat:'02d' }}</span><span class="department-card-title">{{ department.name }}</span><small>{{ department.course_count }} courses</small><small>Department Head: {{ department.head_name }}</small><span class="card-open">Explore department ↗</span></a>{% empty %}<div class="empty-state">No bachelor's departments have been added to this faculty yet.</div>{% endfor %}</div>
+</section>
+<section class="department-level"><div class="level-heading"><div><div class="eyebrow">GRADUATE PROGRAMS</div><h2>Master's</h2></div><span>{{ masters_departments|length }} departments</span></div>
+  <div class="department-card-grid">{% for department in masters_departments %}<a class="department-card department-card-lilac" href="{% url 'department_home' department.slug %}"><span class="department-card-icon">{{ forloop.counter|stringformat:'02d' }}</span><span class="department-card-title">{{ department.name }}</span><small>{{ department.course_count }} courses</small><small>Department Head: {{ department.head_name }}</small><span class="card-open">Explore department ↗</span></a>{% empty %}<div class="empty-state">No master's departments have been added to this faculty yet.</div>{% endfor %}</div>
+</section>
+{% endblock %}

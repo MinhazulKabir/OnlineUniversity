@@ -1,0 +1,7 @@
+{% extends 'learning/backend_base.html' %}
+{% block title %}{{ heading }} · Mikhail Online University{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{% url 'management_home' %}">Management</a><span>/</span><a href="{% url 'account_management' %}">Accounts</a><span>/</span><span>{{ heading }}</span></div>
+<section class="page-heading heading-inline"><div><div class="eyebrow">ACCOUNT DIRECTORY</div><h1>{{ heading }}</h1><p>{{ accounts|length }} account{{ accounts|length|pluralize }} in your management scope.</p></div><a class="button button-outline" href="{% url 'account_management' %}">← Back to accounts</a></section>
+<div class="account-directory-grid">{% for account in accounts %}{% include 'learning/managed_account_card.html' with account=account %}{% empty %}<div class="empty-state">No accounts of this type are available in your management scope.</div>{% endfor %}</div>
+{% endblock %}
